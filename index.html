@@ -333,15 +333,6 @@
             <span class="error-text" id="phone-error"></span>
           </div>
           <div class="field">
-            <label for="sex">ആൺ / പെൺ</label>
-            <select id="sex" name="sex" data-rule="sex">
-              <option value="">തിരഞ്ഞെടുക്കുക</option>
-              <option value="പുരുഷൻ">പുരുഷൻ</option>
-              <option value="സ്ത്രീ">സ്ത്രീ</option>
-            </select>
-            <span class="error-text" id="sex-error"></span>
-          </div>
-          <div class="field">
             <label for="member">സംഘടനാ അംഗമാണോ?</label>
             <select id="member" name="member" data-rule="member">
               <option value="">തിരഞ്ഞെടുക്കുക</option>
@@ -444,7 +435,6 @@
     unit: { ok: v => ALL_UNITS.includes(v.trim()), msg: 'പട്ടികയിൽ നിന്ന് യൂണിറ്റ് തിരഞ്ഞെടുക്കുക' }
   };
 
-  const SEX_OPTIONS = '<option value="">തിരഞ്ഞെടുക്കുക</option><option value="പുരുഷൻ">പുരുഷൻ</option><option value="സ്ത്രീ">സ്ത്രീ</option>';
   const MEMBER_OPTIONS = '<option value="">തിരഞ്ഞെടുക്കുക</option><option value="അതെ">അതെ</option><option value="അല്ല">അല്ല</option>';
   let rowCount = 0;
   let attempted = false;
@@ -465,11 +455,6 @@
         </div>
       </div>
       <div class="m-grid">
-        <div class="field">
-          <label for="m${n}-sex">ആൺ / പെൺ</label>
-          <select id="m${n}-sex" data-rule="sex">${SEX_OPTIONS}</select>
-          <span class="error-text" id="m${n}-sex-error"></span>
-        </div>
         <div class="field">
           <label for="m${n}-member">സംഘടനാ അംഗമാണോ?</label>
           <select id="m${n}-member" data-rule="member">${MEMBER_OPTIONS}</select>
@@ -623,13 +608,13 @@
     return {
       name: document.getElementById('name').value.trim(),
       phone: document.getElementById('phone').value.trim(),
-      sex: document.getElementById('sex').value,
+      sex: 'സ്ത്രീ',
       member: document.getElementById('member').value,
       unit: document.getElementById('unit').value.trim(),
       zone: zoneOf(document.getElementById('unit').value.trim()),
       family: [...membersEl.querySelectorAll('.member-row')].map(row => ({
         name: row.querySelector('input').value.trim(),
-        sex: row.querySelector('select[data-rule="sex"]').value,
+        sex: 'സ്ത്രീ',
         member: row.querySelector('select[data-rule="member"]').value
       }))
     };
